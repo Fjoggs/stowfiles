@@ -62,3 +62,4 @@ _dotnet_bash_complete() {
 complete -f -F _dotnet_bash_complete dotnet
 
 export PATH="$HOME/.local/bin:$PATH"
+. "$HOME/.cargo/env"
