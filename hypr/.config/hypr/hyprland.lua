@@ -1,0 +1,8 @@
+require("config.monitors")
+require("config.programs")
+require("config.autostart")
+require("config.env")
+require("config.ui")
+require("config.input")
+require("config.bindings")
+require("config.windows")
