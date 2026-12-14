@@ -63,3 +63,6 @@ complete -f -F _dotnet_bash_complete dotnet
 
 export PATH="$HOME/.local/bin:$PATH"
 . "$HOME/.cargo/env"
+
+# opencode
+export PATH=/home/fjogen/.opencode/bin:$PATH

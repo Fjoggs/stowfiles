@@ -16,6 +16,7 @@ hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
+hl.bind(mainMod .. " + SHIFT + q", hl.dsp.window.close())
 
 -- Screenshots
 hl.bind("ALT + Next", hl.dsp.exec_cmd("hyprshot -m window --clipboard-only")) -- dwindle only
