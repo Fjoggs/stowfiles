@@ -14,6 +14,7 @@
     "bluetooth",
     "pulseaudio",
     "custom/temperature",
+    "custom/services",
     "custom/updates",
     "clock",
     "custom/notifications",
@@ -77,6 +78,13 @@
     "on-click": "wezterm start --class btop -- btop",
     "on-click-right": "~/.config/waybar/scripts/power-profile.sh",
     "tooltip": false
+  },
+  "custom/services": {
+    "exec": "~/.config/waybar/scripts/services.sh",
+    "return-type": "json",
+    "format": "{}",
+    "interval": 30,
+    "on-click": "~/.config/waybar/scripts/services.sh open"
   },
   "custom/updates": {
     "exec": "~/.config/waybar/scripts/updates.sh",
