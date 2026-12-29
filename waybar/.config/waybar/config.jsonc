@@ -37,43 +37,43 @@
     "on-click": "activate",
   },
   "custom/lock": {
-  "format": "<span color='#89DDFF'> ⚿ </span>",
+  "format": "<span color='#18FFFF'> ⚿ </span>",
   "on-click": "hyprlock",
   "tooltip": true,
   "tooltip-format": "Lock"
   },
   "custom/reboot": {
-    "format": "<span color='#FFCB6B'> ↻ </span>",
+    "format": "<span color='#FFD740'> ↻ </span>",
     "on-click": "systemctl reboot",
     "tooltip": true,
     "tooltip-format": "Reboot"
   },
   "custom/power": {
-    "format": "<span color='#F07178'> ⏻ </span>",
+    "format": "<span color='#FF5252'> ⏻ </span>",
     "on-click": "systemctl poweroff",
     "tooltip": true,
     "tooltip-format": "Power off"
   },
   "network": {
-    "format-wifi": "<span color='#89DDFF'> 󰤨 </span>{essid} ",
-    "format-ethernet": "<span color='#C3E88D'> ⚡ </span>Wired ",
-    "tooltip-format": "<span color='#F07178'> 󰅧 </span>{bandwidthUpBytes}  <span color='#82AAFF'> 󰅢 </span>{bandwidthDownBytes}",
-    "format-linked": "<span color='#F78C6C'> 󱘖 </span>{ifname} (No IP) ",
-    "format-disconnected": "<span color='#F07178'>  </span>Disconnected ",
-    "format-alt": "<span color='#89DDFF'> 󰤨 </span>{signalStrength}% ",
+    "format-wifi": "<span color='#18FFFF'> 󰤨 </span>{essid} ",
+    "format-ethernet": "<span color='#69F0AE'> ⚡ </span>Wired ",
+    "tooltip-format": "<span color='#FF5252'> 󰅧 </span>{bandwidthUpBytes}  <span color='#40C4FF'> 󰅢 </span>{bandwidthDownBytes}",
+    "format-linked": "<span color='#FF6E40'> 󱘖 </span>{ifname} (No IP) ",
+    "format-disconnected": "<span color='#FF5252'>  </span>Disconnected ",
+    "format-alt": "<span color='#18FFFF'> 󰤨 </span>{signalStrength}% ",
     "interval": 1
   },
   "pulseaudio": {
-    "format": "<span color='#C3E88D'>{icon}</span>{volume}% ",
-    "format-muted": "<span color='#F07178'> 󰝟 </span> 0% ",
+    "format": "<span color='#69F0AE'>{icon}</span>{volume}% ",
+    "format-muted": "<span color='#FF5252'> 󰝟 </span> 0% ",
     "format-icons": {
-      "headphone": "<span color='#C792EA'>  </span>",
-      "hands-free": "<span color='#C792EA'>  </span>",
-      "headset": "<span color='#C792EA'>  </span>",
+      "headphone": "<span color='#E040FB'>  </span>",
+      "hands-free": "<span color='#E040FB'>  </span>",
+      "headset": "<span color='#E040FB'>  </span>",
       "default": [
         "<span color='#7C9EAD'> 󰕿 </span>",
-        "<span color='#FFCB6B'> 󰖀 </span>",
-        "<span color='#C3E88D'> 󰕾 </span>"
+        "<span color='#FFD740'> 󰖀 </span>",
+        "<span color='#69F0AE'> 󰕾 </span>"
       ]
     },
     "on-click-right": "pavucontrol -t 3",
@@ -83,14 +83,14 @@
   },
     "custom/temperature": {
     "exec": "sensors | awk '/CPUTIN:/ {print int($2)}'",
-    "format": "<span color='#F78C6C'>  </span>{}°C ",
+    "format": "<span color='#FF6E40'>  </span>{}°C ",
     "interval": 5,
     "tooltip": true,
     "tooltip-format": "CPU: {}°C"
   },
   "custom/temperature-gpu": {
     "exec": "sensors | awk '/junction:/ {print int($2)}'",
-    "format": "<span color='#F78C6C'>  </span>{}°C ",
+    "format": "<span color='#FF6E40'>  </span>{}°C ",
     "interval": 5,
     "tooltip": true,
     "tooltip-format": "GPU: {}°C"
@@ -106,7 +106,7 @@
   },
   "clock": {
     "interval": 1,
-    "format": "<span color='#C792EA'>  </span>{:%H:%M} ",
+    "format": "<span color='#E040FB'>  </span>{:%H:%M} ",
     "tooltip": true,
     "tooltip-format": "{:L%Y %m %d, %A}"
   },
@@ -115,9 +115,9 @@
     "spacing": 6
   },
   "bluetooth": {
-    "format": "<span color='#82AAFF'>  </span>{status} ",
-    "format-connected": "<span color='#82AAFF'>  </span>{device_alias} ",
-    "format-connected-battery": "<span color='#82AAFF'>  </span>{device_alias} {device_battery_percentage}% ",
+    "format": "<span color='#40C4FF'>  </span>{status} ",
+    "format-connected": "<span color='#40C4FF'>  </span>{device_alias} ",
+    "format-connected-battery": "<span color='#40C4FF'>  </span>{device_alias} {device_battery_percentage}% ",
     "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
     "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
     "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
