@@ -83,14 +83,14 @@
   },
     "custom/temperature": {
     "exec": "sensors | awk '/CPUTIN:/ {print int($2)}'",
-    "format": "<span color='#F78C6C'> </span>{}°C ",
+    "format": "<span color='#F78C6C'>  </span> {}°C ",
     "interval": 5,
     "tooltip": true,
     "tooltip-format": "CPU: {}°C"
   },
   "custom/temperature-gpu": {
     "exec": "sensors | awk '/junction:/ {print int($2)}'",
-    "format": "<span color='#F78C6C'> </span>{}°C ",
+    "format": "<span color='#F78C6C'>  </span> {}°C ",
     "interval": 5,
     "tooltip": true,
     "tooltip-format": "GPU: {}°C"
