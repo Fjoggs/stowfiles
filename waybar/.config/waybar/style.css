@@ -1,3 +1,12 @@
+/* Material Oceanic, same palette as nvim and wezterm */
+@define-color bg #25363B;
+@define-color contrast #1E272C;
+@define-color selection #395B65;
+@define-color fg #B0BEC5;
+@define-color fg_dark #7C9EAD;
+@define-color accent #11BBA3;
+@define-color red #F07178;
+
 /* 全局设置 */
 * {
   font-family:
@@ -5,7 +14,7 @@
     "Font Awesome 6 Free Solid";
   font-weight: bold;
   font-size: 16px;
-  color: #dcdfe1;
+  color: @fg;
 }
 
 /* 透明 Waybar 背景 */
@@ -19,8 +28,7 @@
 #workspaces,
 #window,
 #tray {
-  /*background-color: rgba(29,31,46, 0.95);*/
-  background-color: rgba(15, 27, 53, 0.9);
+  background-color: @bg;
   padding: 4px 6px; /* 保持内部间距 */
   margin-top: 6px; /* 外部间距增加 */
   margin-left: 6px; /* 外部间距增加 */
@@ -31,7 +39,7 @@
 
 #clock,
 #custom-power {
-  background-color: rgba(15, 27, 53, 0.9);
+  background-color: @bg;
   margin-top: 6px; /* 与屏幕顶部留出距离 */
   margin-right: 6px;
   /*margin-bottom: 4px;*/
@@ -42,7 +50,7 @@
 
 #network,
 #custom-lock {
-  background-color: rgba(15, 27, 53, 0.9);
+  background-color: @bg;
   margin-top: 6px; /* 与屏幕顶部留出距离 */
   margin-left: 6px;
   /*margin-bottom: 4px;*/
@@ -61,7 +69,7 @@
 #custom-updates,
 #memory,
 #cpu {
-  background-color: rgba(15, 27, 53, 0.9);
+  background-color: @bg;
   margin-top: 6px; /* 与屏幕顶部留出距离 */
   /*margin-bottom: 4px;*/
   padding: 4px 2px; /* 保持内部间距 */
@@ -75,7 +83,7 @@
 
 #custpm-temperature.critical,
 #pulseaudio.muted {
-  color: #ff0000;
+  color: @red;
   padding-top: 0;
 }
 
@@ -96,20 +104,20 @@
 #custom-power:hover,
 /*#workspaces:hover,*/
 #window:hover {
-  background-color: rgba(70, 75, 90, 0.9);
+  background-color: @selection;
 }
 
 /* 工作区激活状态高亮 */
 #workspaces button:hover {
-  background-color: rgba(97, 175, 239, 0.2);
+  background-color: @selection;
   padding: 2px 8px;
   margin: 0 2px;
   border-radius: 10px;
 }
 
 #workspaces button.active {
-  background-color: #61afef; /* 蓝色高亮 */
-  color: #ffffff;
+  background-color: @accent;
+  color: @contrast;
   padding: 2px 8px;
   margin: 0 2px;
   border-radius: 10px;
@@ -119,7 +127,7 @@
 #workspaces button {
   background: transparent;
   border: none;
-  color: #888888;
+  color: @fg_dark;
   padding: 2px 8px;
   margin: 0 2px;
   font-weight: bold;
@@ -128,4 +136,13 @@
 #window {
   font-weight: 500;
   font-style: italic;
+}
+
+/* The * rule sets the color on the label itself, so it has to be overridden there */
+#workspaces button label {
+  color: @fg_dark;
+}
+
+#workspaces button.active label {
+  color: @contrast;
 }

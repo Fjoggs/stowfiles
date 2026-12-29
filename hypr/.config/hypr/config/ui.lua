@@ -10,9 +10,10 @@ hl.config({
 
 		border_size = 2,
 
+		-- Material Oceanic, same palette as nvim and wezterm
 		col = {
-			active_border = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
-			inactive_border = "rgba(595959aa)",
+			active_border = "rgb(11bba3)",
+			inactive_border = "rgb(355058)",
 		},
 
 		-- Set to true to enable resizing windows by clicking and dragging on borders and gaps

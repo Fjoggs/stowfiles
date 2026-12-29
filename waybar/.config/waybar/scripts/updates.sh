@@ -3,7 +3,7 @@
 # The icon is part of the text, since waybar only hides the module (when up to
 # date) if the whole label is empty.
 
-icon="<span color='#FFD700'>  </span>"
+icon="<span color='#FFCB6B'>  </span>"
 
 for attempt in 1 2 3; do
 	repo=$(checkupdates --nocolor 2>/dev/null)

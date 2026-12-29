@@ -89,7 +89,7 @@
     frame_width = 1
 
     # Defines color of the frame around the notification window.
-    frame_color = "#5b6db2"
+    frame_color = "#11BBA3"
 
     # Define a color for the separator.
     # possible values are:
@@ -293,23 +293,23 @@
 [urgency_low]
     # IMPORTANT: colors have to be defined in quotation marks.
     # Otherwise the "#" and following would be interpreted as a comment.
-    background = "#353535"
-    foreground = "#ffffff"
+    background = "#25363B"
+    foreground = "#B0BEC5"
     timeout = 5
     # Icon for notifications with low urgency, uncomment to enable
     icon = /usr/share/icons/Qogir-dark/16/actions/notifications.svg
 
 [urgency_normal]
-    background = "#353535"
-    foreground = "#ffffff"
+    background = "#25363B"
+    foreground = "#B0BEC5"
     timeout = 5
     # Icon for notifications with normal urgency, uncomment to enable
     icon = /usr/share/icons/Arc-X-D/status/16/dialog-question.png
 
 [urgency_critical]
-    background = "#353535"
-    foreground = "#ffffff"
-    frame_color = "#ff7f7f"
+    background = "#25363B"
+    foreground = "#EEFFFF"
+    frame_color = "#F07178"
     timeout = 120
     # Icon for notifications with critical urgency, uncomment to enable
     icon = /usr/share/icons/Arc-X-D/status/16/dialog-warning.png
