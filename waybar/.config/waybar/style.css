@@ -90,10 +90,9 @@
   margin-top: 14px;
 }
 
-#custpm-temperature.critical,
+#custom-temperature.critical,
 #pulseaudio.muted {
   color: @red;
-  padding-top: 0;
 }
 
 /* 鼠标悬停变亮一点 */

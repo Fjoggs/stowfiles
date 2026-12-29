@@ -66,7 +66,7 @@
   },
   "pulseaudio": {
     "format": "<span color='#69F0AE'>{icon}</span>{volume}% ",
-    "format-muted": "<span color='#FF5252'> 󰝟 </span> 0% ",
+    "format-muted": "<span color='#FF5252'>  </span>{volume}% ",
     "format-icons": {
       "headphone": "<span color='#E040FB'>  </span>",
       "hands-free": "<span color='#E040FB'>  </span>",
