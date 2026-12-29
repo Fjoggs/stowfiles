@@ -15,3 +15,6 @@ stow nvim
     - `brew install fzf`
     - `pacman -S fzf`
 - hyprland
+- waybar
+- dunst
+- uwsm (sets cursor size, needed by hyprland)
