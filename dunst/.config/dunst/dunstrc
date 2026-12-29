@@ -93,7 +93,7 @@
     gap_size = 10
 
     # Defines color of the frame around the notification window.
-    frame_color = "#11BBA3"
+    frame_color = "#355058"
 
     # Define a color for the separator.
     # possible values are:
@@ -309,7 +309,7 @@
 [urgency_normal]
     background = "#25363B"
     foreground = "#B0BEC5"
-    frame_color = "#11BBA3"
+    frame_color = "#355058"
     highlight = "#11BBA3"
     timeout = 6
     default_icon = dialog-information
