@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Notification bell for waybar, uses dunst's own history.
-# Usage: notifications.sh status|toggle|dnd
+# Usage: notifications.sh status|toggle|read|dnd
 
 case $1 in
 toggle)
@@ -10,6 +10,11 @@ toggle)
 	else
 		for _ in 1 2 3 4 5; do dunstctl history-pop; done
 	fi
+	;;
+read)
+	# Mark everything as read, so nothing comes back
+	dunstctl close-all
+	dunstctl history-clear
 	;;
 dnd)
 	dunstctl set-paused toggle
@@ -26,7 +31,7 @@ status)
 	fi
 	;;
 *)
-	echo "Usage: ${0##*/} status|toggle|dnd" >&2
+	echo "Usage: ${0##*/} status|toggle|read|dnd" >&2
 	exit 1
 	;;
 esac
