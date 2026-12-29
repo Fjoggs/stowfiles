@@ -30,18 +30,23 @@
 #tray {
   background-color: @bg;
   padding: 4px 6px; /* 保持内部间距 */
-  margin-top: 6px; /* 外部间距增加 */
+  margin-top: 10px; /* 外部间距增加 */
   margin-left: 6px; /* 外部间距增加 */
   margin-right: 6px; /* 外部间距增加 */
   border-radius: 10px;
   border-width: 0px;
 }
 
+/* Outer edges line up with the windows (gaps_out in hyprland) */
+#workspaces {
+  margin-left: 10px;
+}
+
 #clock,
 #custom-power {
   background-color: @bg;
-  margin-top: 6px; /* 与屏幕顶部留出距离 */
-  margin-right: 6px;
+  margin-top: 10px; /* 与屏幕顶部留出距离 */
+  margin-right: 10px;
   /*margin-bottom: 4px;*/
   padding: 4px 2px; /* 保持内部间距 */
   border-radius: 0 10px 10px 0;
@@ -51,7 +56,7 @@
 #network,
 #custom-lock {
   background-color: @bg;
-  margin-top: 6px; /* 与屏幕顶部留出距离 */
+  margin-top: 10px; /* 与屏幕顶部留出距离 */
   margin-left: 6px;
   /*margin-bottom: 4px;*/
   padding: 4px 2px; /* 保持内部间距 */
@@ -70,7 +75,7 @@
 #memory,
 #cpu {
   background-color: @bg;
-  margin-top: 6px; /* 与屏幕顶部留出距离 */
+  margin-top: 10px; /* 与屏幕顶部留出距离 */
   /*margin-bottom: 4px;*/
   padding: 4px 2px; /* 保持内部间距 */
   border-width: 0px;
@@ -78,7 +83,7 @@
 
 /* No background. Larger margin than the others since the icon is drawn high */
 #gamemode {
-  margin-top: 10px;
+  margin-top: 14px;
 }
 
 #custpm-temperature.critical,
