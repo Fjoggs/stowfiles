@@ -58,6 +58,7 @@
 #backlight,
 #custom-temperature,
 #custom-temperature-gpu,
+#custom-updates,
 #memory,
 #cpu {
   background-color: rgba(15, 27, 53, 0.9);
@@ -65,6 +66,11 @@
   /*margin-bottom: 4px;*/
   padding: 4px 2px; /* 保持内部间距 */
   border-width: 0px;
+}
+
+/* No background. Larger margin than the others since the icon is drawn high */
+#gamemode {
+  margin-top: 10px;
 }
 
 #custpm-temperature.critical,
@@ -81,6 +87,7 @@
 #battery:hover,
 #pulseaudio:hover,
 #custom-temperature:hover,
+#custom-updates:hover,
 #memory:hover,
 #cpu:hover,
 #clock:hover,

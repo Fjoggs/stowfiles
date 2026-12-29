@@ -15,6 +15,7 @@
     "pulseaudio",
     "custom/temperature",
     "custom/temperature-gpu",
+    "custom/updates",
     "clock"
   ],
   "gamemode": {
@@ -93,6 +94,15 @@
     "interval": 5,
     "tooltip": true,
     "tooltip-format": "GPU: {}°C"
+  },
+  "custom/updates": {
+    "exec": "~/.config/waybar/scripts/updates.sh",
+    "return-type": "json",
+    "format": "{}",
+    "interval": 3600,
+    "signal": 8,
+    "on-click": "wezterm start -- bash -c 'eos-update --aur; pkill -RTMIN+8 -x waybar; read -rp \"Press Enter to close\"'",
+    "on-click-right": "pkill -RTMIN+8 -x waybar"
   },
   "clock": {
     "interval": 1,
