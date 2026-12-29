@@ -74,3 +74,20 @@ local suppressMaximizeRule = hl.window_rule({
 	suppress_event = "maximize",
 })
 suppressMaximizeRule:set_enabled(false)
+
+-- The workspace rules in autostart.lua only catch the loader/updater windows of
+-- these apps, so the main windows are matched by class instead.
+hl.window_rule({
+	name = "steam-workspace",
+	match = {
+		class = "^steam$",
+		title = "^Steam$", -- main window only, not menus/dialogs
+	},
+	workspace = "5 silent",
+})
+
+hl.window_rule({
+	name = "discord-workspace",
+	match = { class = "^discord$" },
+	workspace = "6 silent",
+})
