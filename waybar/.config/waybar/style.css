@@ -41,7 +41,7 @@
   margin-left: 10px;
 }
 
-#clock,
+#custom-notifications,
 #custom-power {
   background-color: @bg;
   margin-top: 10px; /* 与屏幕顶部留出距离 */
@@ -73,6 +73,7 @@
 #custom-temperature,
 #custom-temperature-gpu,
 #custom-updates,
+#clock,
 #memory,
 #cpu {
   background-color: @bg;
@@ -107,6 +108,7 @@
 #memory:hover,
 #cpu:hover,
 #clock:hover,
+#custom-notifications:hover,
 #custom-lock:hover,
 #custom-reboot:hover,
 #custom-power:hover,
