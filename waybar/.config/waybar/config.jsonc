@@ -14,7 +14,6 @@
     "bluetooth",
     "pulseaudio",
     "custom/temperature",
-    "custom/temperature-gpu",
     "custom/updates",
     "clock",
     "custom/notifications"
@@ -82,19 +81,11 @@
     "tooltip": true,
     "tooltip-format": "当前系统声音: {volume}%"
   },
-    "custom/temperature": {
-    "exec": "sensors | awk '/CPUTIN:/ {print int($2)}'",
-    "format": "<span color='#FF6E40'>  </span>{}°C ",
+  "custom/temperature": {
+    "exec": "~/.config/waybar/scripts/temperature.sh",
+    "format": "{}",
     "interval": 5,
-    "tooltip": true,
-    "tooltip-format": "CPU: {}°C"
-  },
-  "custom/temperature-gpu": {
-    "exec": "sensors | awk '/junction:/ {print int($2)}'",
-    "format": "<span color='#FF6E40'>  </span>{}°C ",
-    "interval": 5,
-    "tooltip": true,
-    "tooltip-format": "GPU: {}°C"
+    "tooltip": false
   },
   "custom/updates": {
     "exec": "~/.config/waybar/scripts/updates.sh",
