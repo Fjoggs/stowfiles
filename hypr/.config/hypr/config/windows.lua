@@ -91,3 +91,10 @@ hl.window_rule({
 	match = { class = "^discord$" },
 	workspace = "6 silent",
 })
+
+-- Notifications (dunst) slide in from the screen edge
+hl.layer_rule({
+	name = "notifications-slide",
+	match = { namespace = "^notifications$" },
+	animation = "slide right",
+})
