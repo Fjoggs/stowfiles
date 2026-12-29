@@ -40,11 +40,11 @@ hl.bind(mainMod .. " + up", hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down", hl.dsp.focus({ direction = "down" }))
 
 -- Switch workspaces with mainMod + [0-9]
--- Move active window to a workspace with mainMod + SHIFT + [0-9]
+-- Move active window to a workspace with mainMod + SHIFT + [0-9] (without following it)
 for i = 1, 10 do
 	local key = i % 10 -- 10 maps to key 0
 	hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
-	hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+	hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i, follow = false }))
 end
 
 -- Custom workspaces
@@ -54,11 +54,11 @@ hl.bind(mainMod .. " + End", hl.dsp.focus({ workspace = 13 }))
 hl.bind(mainMod .. " + Home", hl.dsp.focus({ workspace = 14 }))
 hl.bind(mainMod .. " + Delete", hl.dsp.focus({ workspace = 15 }))
 
-hl.bind(mainMod .. "+ SHIFT + Next", hl.dsp.window.move({ workspace = 11 }))
-hl.bind(mainMod .. "+ SHIFT + Prior", hl.dsp.window.move({ workspace = 12 }))
-hl.bind(mainMod .. "+ SHIFT + End", hl.dsp.window.move({ workspace = 13 }))
-hl.bind(mainMod .. "+ SHIFT + Home", hl.dsp.window.move({ workspace = 14 }))
-hl.bind(mainMod .. "+ SHIFT + Delete", hl.dsp.window.move({ workspace = 15 }))
+hl.bind(mainMod .. "+ SHIFT + Next", hl.dsp.window.move({ workspace = 11, follow = false }))
+hl.bind(mainMod .. "+ SHIFT + Prior", hl.dsp.window.move({ workspace = 12, follow = false }))
+hl.bind(mainMod .. "+ SHIFT + End", hl.dsp.window.move({ workspace = 13, follow = false }))
+hl.bind(mainMod .. "+ SHIFT + Home", hl.dsp.window.move({ workspace = 14, follow = false }))
+hl.bind(mainMod .. "+ SHIFT + Delete", hl.dsp.window.move({ workspace = 15, follow = false }))
 
 -- Move windows in stack/workspace
 hl.bind(mainMod .. "+ SHIFT + left", hl.dsp.window.move({ direction = "l" }))
