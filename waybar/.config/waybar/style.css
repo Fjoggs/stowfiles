@@ -154,3 +154,13 @@
 #workspaces button.active label {
   color: @contrast;
 }
+
+/* A window there wants attention, cleared when you visit the workspace */
+#workspaces button.urgent {
+  background-color: @red;
+  border-radius: 10px;
+}
+
+#workspaces button.urgent label {
+  color: @contrast;
+}
