@@ -2,6 +2,7 @@
 @define-color bg #25363B;
 @define-color contrast #1E272C;
 @define-color selection #395B65;
+@define-color border #355058;
 @define-color fg #B0BEC5;
 @define-color fg_dark #7C9EAD;
 @define-color accent #11BBA3;
@@ -29,12 +30,12 @@
 #window,
 #tray {
   background-color: @bg;
-  padding: 4px 6px; /* 保持内部间距 */
+  padding: 2px 6px; /* 保持内部间距 */
   margin-top: 10px; /* 外部间距增加 */
   margin-left: 6px; /* 外部间距增加 */
   margin-right: 6px; /* 外部间距增加 */
   border-radius: 10px;
-  border-width: 0px;
+  border: 2px solid @border; /* same as inactive windows in hyprland */
 }
 
 /* Outer edges line up with the windows (gaps_out in hyprland) */
@@ -48,9 +49,10 @@
   margin-top: 10px; /* 与屏幕顶部留出距离 */
   margin-right: 10px;
   /*margin-bottom: 4px;*/
-  padding: 4px 2px; /* 保持内部间距 */
+  padding: 2px 2px; /* 保持内部间距 */
   border-radius: 0 10px 10px 0;
-  border-width: 0px;
+  border: 2px solid @border;
+  border-left-width: 0;
 }
 
 #network,
@@ -59,9 +61,10 @@
   margin-top: 10px; /* 与屏幕顶部留出距离 */
   margin-left: 6px;
   /*margin-bottom: 4px;*/
-  padding: 4px 2px; /* 保持内部间距 */
+  padding: 2px 2px; /* 保持内部间距 */
   border-radius: 10px 0 0 10px;
-  border-width: 0px;
+  border: 2px solid @border;
+  border-right-width: 0;
 }
 
 #custom-reboot,
@@ -77,8 +80,10 @@
   background-color: @bg;
   margin-top: 10px; /* 与屏幕顶部留出距离 */
   /*margin-bottom: 4px;*/
-  padding: 4px 2px; /* 保持内部间距 */
-  border-width: 0px;
+  padding: 2px 2px; /* 保持内部间距 */
+  border: 2px solid @border;
+  border-left-width: 0;
+  border-right-width: 0;
 }
 
 /* No background. Larger margin than the others since the icon is drawn high */
