@@ -16,7 +16,8 @@
     "custom/temperature",
     "custom/updates",
     "clock",
-    "custom/notifications"
+    "custom/notifications",
+    "custom/power"
   ],
   "gamemode": {
     "format": "{glyph}",
@@ -36,23 +37,10 @@
     "format": "{icon}",
     "on-click": "activate",
   },
-  "custom/lock": {
-  "format": "<span color='#18FFFF'> ⚿ </span>",
-  "on-click": "hyprlock",
-  "tooltip": true,
-  "tooltip-format": "Lock"
-  },
-  "custom/reboot": {
-    "format": "<span color='#FFD740'> ↻ </span>",
-    "on-click": "systemctl reboot",
-    "tooltip": true,
-    "tooltip-format": "Reboot"
-  },
   "custom/power": {
-    "format": "<span color='#FF5252'> ⏻ </span>",
-    "on-click": "systemctl poweroff",
-    "tooltip": true,
-    "tooltip-format": "Power off"
+    "format": "<span color='#FF5252'> 󰐥 </span> ",
+    "on-click": "~/.config/waybar/scripts/power-menu.sh",
+    "tooltip": false
   },
   "network": {
     "format-wifi": "<span color='#18FFFF'> 󰤨 </span>{essid} ",
@@ -60,7 +48,7 @@
     "tooltip-format": "<span color='#FF5252'> 󰅧 </span>{bandwidthUpBytes}  <span color='#40C4FF'> 󰅢 </span>{bandwidthDownBytes}",
     "format-linked": "<span color='#FF6E40'> 󱘖 </span>{ifname} (No IP) ",
     "format-disconnected": "<span color='#FF5252'>  </span>Disconnected ",
-    "format-alt": "<span color='#18FFFF'> 󰤨 </span>{signalStrength}% ",
+    "on-click": "nm-connection-editor",
     "interval": 1
   },
   "pulseaudio": {
@@ -85,6 +73,9 @@
     "exec": "~/.config/waybar/scripts/temperature.sh",
     "format": "{}",
     "interval": 5,
+    "signal": 10,
+    "on-click": "wezterm start --class btop -- btop",
+    "on-click-right": "~/.config/waybar/scripts/power-profile.sh",
     "tooltip": false
   },
   "custom/updates": {
@@ -116,6 +107,7 @@
     "spacing": 6
   },
   "bluetooth": {
+    "on-click": "blueman-manager",
     "format": "<span color='#40C4FF'>  </span>{status} ",
     "format-connected": "<span color='#40C4FF'>  </span>{device_alias} ",
     "format-connected-battery": "<span color='#40C4FF'>  </span>{device_alias} {device_battery_percentage}% ",

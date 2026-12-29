@@ -34,6 +34,23 @@ hl.window_rule({
 	float = true,
 })
 
+-- Opened from the network module in waybar
+hl.window_rule({
+	name = "float-network-settings",
+	match = { class = "^nm-connection-editor$" },
+	float = true,
+	center = true,
+})
+
+-- Opened from the temperature module in waybar
+hl.window_rule({
+	name = "float-btop",
+	match = { class = "^btop$" },
+	float = true,
+	size = "1600 900",
+	center = true,
+})
+
 -- Layer rules also return a handle.
 -- local overlayLayerRule = hl.layer_rule({
 --     name  = "no-anim-overlay",

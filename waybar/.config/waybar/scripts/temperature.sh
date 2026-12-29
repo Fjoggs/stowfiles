@@ -1,9 +1,13 @@
 #!/usr/bin/env bash
 # CPU and GPU temperature for waybar. Prints nothing if neither sensor exists,
 # which hides the module. Numbers turn amber when warm and red when hot, and the
-# thermometer follows the worst of the two.
+# thermometer follows the worst of the two. A lightning bolt means the performance
+# power profile is on.
 
-sensors 2>/dev/null | awk '
+profile=$(busctl get-property net.hadess.PowerProfiles /net/hadess/PowerProfiles \
+	net.hadess.PowerProfiles ActiveProfile 2>/dev/null)
+
+sensors 2>/dev/null | awk -v profile="$profile" '
 	/^Tctl:/ { cpu = int($2) }
 	/^junction:/ { gpu = int($2) }
 	function span(color, text) { return "<span color=\"" color "\">" text "</span>" }
@@ -16,5 +20,6 @@ sensors 2>/dev/null | awk '
 	END {
 		if (cpu) out = part("cpu", cpu, 75, 85)
 		if (gpu) out = out part("gpu", gpu, 90, 100)
+		if (out && profile ~ /performance/) out = out span("#FFD740", "󱐋") " "
 		if (out) print span(colors[worst], "  ") out
 	}'
