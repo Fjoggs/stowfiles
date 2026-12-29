@@ -3,7 +3,7 @@
 ---------------------
 
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
--- Set programs that you use
+-- Programs used in the binds below
 local terminal = "wezterm"
 local fileManager = "thunar"
 local menu = "hyprlauncher"
@@ -17,6 +17,17 @@ hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
 hl.bind(mainMod .. " + SHIFT + q", hl.dsp.window.close())
+
+-- Lock screen
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("loginctl lock-session"))
+
+-- Clipboard history (does nothing if the picker is cancelled)
+hl.bind(
+	mainMod .. " + V",
+	hl.dsp.exec_cmd(
+		[[sel=$(cliphist list | hyprlauncher --quiet --dmenu); [ -n "$sel" ] && printf '%s\n' "$sel" | cliphist decode | wl-copy]]
+	)
+)
 
 -- Screenshots
 hl.bind("ALT + Next", hl.dsp.exec_cmd("hyprshot -m window --clipboard-only")) -- dwindle only
@@ -53,7 +64,7 @@ hl.bind(mainMod .. "+ SHIFT + Delete", hl.dsp.window.move({ workspace = 15 }))
 hl.bind(mainMod .. "+ SHIFT + left", hl.dsp.window.move({ direction = "l" }))
 hl.bind(mainMod .. "+ SHIFT + right", hl.dsp.window.move({ direction = "r" }))
 hl.bind(mainMod .. "+ SHIFT + up", hl.dsp.window.move({ direction = "u" }))
-hl.bind(mainMod .. "+ SHIFT + down", hl.dsp.window.move({ direction = "l" }))
+hl.bind(mainMod .. "+ SHIFT + down", hl.dsp.window.move({ direction = "d" }))
 
 -- Example special workspace (scratchpad)
 hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
