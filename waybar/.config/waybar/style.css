@@ -85,6 +85,13 @@
   border-right-width: 0;
 }
 
+/* Last on the right, so it closes the bar. Lines up with the windows */
+#custom-notifications {
+  margin-right: 10px;
+  border-radius: 0 10px 10px 0;
+  border-right-width: 2px;
+}
+
 /* No background. Larger margin than the others since the icon is drawn high */
 #gamemode {
   margin-top: 14px;

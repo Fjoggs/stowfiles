@@ -5,7 +5,7 @@
   "spacing": 0,
   "modules-left": [
     "hyprland/workspaces",
-    "tray",
+    "tray"
   ],
   "modules-center": ["hyprland/window"],
   "modules-right": [
@@ -17,8 +17,7 @@
     "custom/services",
     "custom/updates",
     "clock",
-    "custom/notifications",
-    "custom/power"
+    "custom/notifications"
   ],
   "gamemode": {
     "format": "{glyph}",
