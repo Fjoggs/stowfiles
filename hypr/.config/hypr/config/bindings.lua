@@ -23,15 +23,16 @@ hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("loginctl lock-session"))
 
 -- Clipboard history (does nothing if the picker is cancelled)
 hl.bind(
-	mainMod .. " + V",
-	hl.dsp.exec_cmd(
-		[[sel=$(cliphist list | hyprlauncher --quiet --dmenu); [ -n "$sel" ] && printf '%s\n' "$sel" | cliphist decode | wl-copy]]
-	)
+  mainMod .. " + V",
+  hl.dsp.exec_cmd(
+    [[sel=$(cliphist list | hyprlauncher --quiet --dmenu); [ -n "$sel" ] && printf '%s\n' "$sel" | cliphist decode | wl-copy]]
+  )
 )
 
 -- Screenshots
-hl.bind("ALT + Next", hl.dsp.exec_cmd("hyprshot -m window --clipboard-only")) -- dwindle only
-hl.bind("SHIFT + Next", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only")) -- dwindle only
+hl.bind("ALT + Next", hl.dsp.exec_cmd("hyprshot -m window --clipboard-only"))    -- dwindle only
+hl.bind("SHIFT + Next", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only"))  -- dwindle only
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only")) -- dwindle only
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
@@ -42,9 +43,9 @@ hl.bind(mainMod .. " + down", hl.dsp.focus({ direction = "down" }))
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9] (without following it)
 for i = 1, 10 do
-	local key = i % 10 -- 10 maps to key 0
-	hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
-	hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i, follow = false }))
+  local key = i % 10 -- 10 maps to key 0
+  hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
+  hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i, follow = false }))
 end
 
 -- Custom workspaces
@@ -81,24 +82,24 @@ hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 -- Laptop multimedia keys for volume and LCD brightness
 local volume = "~/.config/hypr/scripts/volume.sh " -- changes the volume and shows a notification
 hl.bind(
-	"XF86AudioRaiseVolume",
-	hl.dsp.exec_cmd(volume .. "up"),
-	{ locked = true, repeating = true }
+  "XF86AudioRaiseVolume",
+  hl.dsp.exec_cmd(volume .. "up"),
+  { locked = true, repeating = true }
 )
 hl.bind(
-	"XF86AudioLowerVolume",
-	hl.dsp.exec_cmd(volume .. "down"),
-	{ locked = true, repeating = true }
+  "XF86AudioLowerVolume",
+  hl.dsp.exec_cmd(volume .. "down"),
+  { locked = true, repeating = true }
 )
 hl.bind(
-	"XF86AudioMute",
-	hl.dsp.exec_cmd(volume .. "mute"),
-	{ locked = true, repeating = true }
+  "XF86AudioMute",
+  hl.dsp.exec_cmd(volume .. "mute"),
+  { locked = true, repeating = true }
 )
 hl.bind(
-	"XF86AudioMicMute",
-	hl.dsp.exec_cmd(volume .. "mic-mute"),
-	{ locked = true, repeating = true }
+  "XF86AudioMicMute",
+  hl.dsp.exec_cmd(volume .. "mic-mute"),
+  { locked = true, repeating = true }
 )
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })

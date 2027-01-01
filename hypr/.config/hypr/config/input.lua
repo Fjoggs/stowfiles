@@ -3,19 +3,19 @@
 ---------------
 
 hl.config({
-	input = {
-		kb_layout = "us(altgr-intl)",
-		kb_variant = "",
-		kb_model = "",
-		kb_options = "caps:escape",
-		kb_rules = "",
+  input = {
+    kb_layout = "us(altgr-intl)",
+    kb_variant = "",
+    kb_model = "",
+    kb_options = "caps:escape",
+    kb_rules = "",
 
-		follow_mouse = 1,
+    follow_mouse = 1,
 
-		sensitivity = 0, -- -1.0 - 1.0, 0 means no modification.
+    sensitivity = 0, -- -1.0 - 1.0, 0 means no modification.
 
-		touchpad = {
-			natural_scroll = false,
-		},
-	},
+    touchpad = {
+      natural_scroll = true,
+    },
+  },
 })
